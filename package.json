@@ -1,0 +1,19 @@
+{
+  "name": "syq-app",
+  "private": true,
+  "version": "2.4.0",
+  "type": "module",
+  "description": "智慧水利 · 防汛水雨情综合监测 App 前端",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "vite": "^6.3.5"
+  }
+}
