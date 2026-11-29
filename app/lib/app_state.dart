@@ -42,8 +42,12 @@ class AppState extends ChangeNotifier {
   bool showModal = false;
   String modalType = 'region';
 
+  String warnSubView = 'overview';
   String warnLevel = 'ALL';
   String warnType = 'ALL';
+  String alarmSearch = '';
+  String alarmMode = 'ALL';
+  String? alarmCode;
 
   // stats
   int statsSubtab = 0;
@@ -171,6 +175,13 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  void openAlarm(String code) {
+    alarmCode = code;
+    modalType = 'alarm';
+    showModal = true;
+    notifyListeners();
+  }
+
   void closeModal() {
     showModal = false;
     notifyListeners();
@@ -267,6 +278,8 @@ class AppState extends ChangeNotifier {
   }
 
   List<Map<String, dynamic>> get activeWarnings => data.warningFor(regionFilter);
+
+  Map<String, dynamic>? get alarmItem => data.alarmItemFor(alarmCode, regionFilter);
 
   List<String> get favoriteItems {
     final items = <String>[];

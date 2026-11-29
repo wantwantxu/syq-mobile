@@ -16,10 +16,10 @@ export const appState = reactive({
   unreadCount: 3,
   homeRainSort: 'rain1h',
   toast: { message: '', visible: false },
-  modal: { type: null },
+  modal: { type: null, item: null },
   subpages: { monitor: false, station: false, warningDetail: false, video: false, plan: false },
   monitor: { type: 'rain', search: '', statusFilter: 'ALL', sortMode: 'default' },
-  warning: { level: 'ALL', type: 'ALL' },
+  warning: { subView: 'overview', level: 'ALL', type: 'ALL' },
   stats: {
     subtab: 'period',
     periodDomain: 'rain',
@@ -79,10 +79,17 @@ export function switchTab(tab, subParam) {
 
 export function openModal(type) {
   appState.modal.type = type
+  appState.modal.item = null
+}
+
+export function openAlarmItemModal(item) {
+  appState.modal.type = 'alarm'
+  appState.modal.item = item
 }
 
 export function closeModal() {
   appState.modal.type = null
+  appState.modal.item = null
 }
 
 export function openSubpage(name) {

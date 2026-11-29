@@ -38,8 +38,18 @@ void main() {
     await tester.tap(find.text('时段统计'));
     await settle();
 
-    // Warning detail.
+    // Warning tab: alarm status overview, alarm detail modal, then the processing list.
     await tester.tap(find.text('预警').last);
+    await settle();
+    expect(find.text('报警状态总览'), findsOneWidget);
+    expect(find.text('全域报警状态数量监控'), findsOneWidget);
+    await tester.tap(find.text('1小时雨量报警'));
+    await settle();
+    expect(find.text('平江长寿雨量站'), findsWidgets);
+    expect(find.text('地图定位'), findsWidgets);
+    await tester.tap(find.text('关闭'));
+    await settle();
+    await tester.tap(find.text('预警处置列表'));
     await settle();
     await tester.tap(find.text('汨罗江平江站洪水红色预警'));
     await settle();

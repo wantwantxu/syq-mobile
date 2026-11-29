@@ -191,7 +191,7 @@ class _MinePageState extends State<MinePage> {
                     child: Row(
                       children: [
                         Expanded(child: Text('关于系统与业务规范参考声明', style: TextStyle(fontSize: 12.5, color: c.textMain))),
-                        Text('v2.4.0', style: TextStyle(fontSize: 11.5, color: c.textSub)),
+                        Text('v2.4.1', style: TextStyle(fontSize: 11.5, color: c.textSub)),
                         Icon(Icons.chevron_right_rounded, size: 16, color: c.muted),
                       ],
                     ),

@@ -382,6 +382,389 @@ class DataCenter {
     },
   ];
 
+  final List<Map<String, dynamic>> alarmCatalog = [
+    {
+      'groupId': 'GRP_RAIN_BASIN',
+      'groupName': '一、雨情与流域报警',
+      'items': <Map<String, dynamic>>[
+        {
+          'code': 'RAIN_1H',
+          'name': '1小时雨量报警',
+          'count': 3,
+          'level': 'red',
+          'delta': '+1',
+          'thresholdDesc': '1h降雨量 ≥ 30.0 mm',
+          'stations': <Map<String, dynamic>>[
+            {'stcd': '60104820', 'name': '平江长寿雨量站', 'area': '岳阳市', 'basin': '湘江流域', 'val': '46.5 mm', 'limit': '30.0 mm', 'time': '18:25'},
+            {'stcd': '60105110', 'name': '浏阳大围山站', 'area': '长沙市', 'basin': '湘江流域', 'val': '34.0 mm', 'limit': '30.0 mm', 'time': '18:25'},
+            {'stcd': '60201940', 'name': '安化柘溪库区站', 'area': '益阳市', 'basin': '资水流域', 'val': '31.2 mm', 'limit': '30.0 mm', 'time': '18:20'},
+          ],
+        },
+        {
+          'code': 'RAIN_3H',
+          'name': '3小时雨量报警',
+          'count': 4,
+          'level': 'orange',
+          'delta': '+2',
+          'thresholdDesc': '3h降雨量 ≥ 50.0 mm',
+          'stations': <Map<String, dynamic>>[
+            {'stcd': '60104820', 'name': '平江长寿雨量站', 'area': '岳阳市', 'basin': '湘江流域', 'val': '98.0 mm', 'limit': '50.0 mm', 'time': '18:25'},
+            {'stcd': '60105110', 'name': '浏阳大围山站', 'area': '长沙市', 'basin': '湘江流域', 'val': '76.5 mm', 'limit': '50.0 mm', 'time': '18:25'},
+            {'stcd': '60201940', 'name': '安化柘溪库区站', 'area': '益阳市', 'basin': '资水流域', 'val': '62.0 mm', 'limit': '50.0 mm', 'time': '18:20'},
+            {'stcd': '60401190', 'name': '桑植八大公山站', 'area': '张家界市', 'basin': '澧水流域', 'val': '51.5 mm', 'limit': '50.0 mm', 'time': '18:20'},
+          ],
+        },
+        {
+          'code': 'RAIN_6H',
+          'name': '6小时雨量报警',
+          'count': 4,
+          'level': 'red',
+          'delta': '+1',
+          'thresholdDesc': '6h降雨量 ≥ 70.0 mm',
+          'stations': <Map<String, dynamic>>[
+            {'stcd': '60104820', 'name': '平江长寿雨量站', 'area': '岳阳市', 'basin': '湘江流域', 'val': '148.5 mm', 'limit': '70.0 mm', 'time': '18:25'},
+            {'stcd': '60105110', 'name': '浏阳大围山站', 'area': '长沙市', 'basin': '湘江流域', 'val': '112.0 mm', 'limit': '70.0 mm', 'time': '18:25'},
+            {'stcd': '60201940', 'name': '安化柘溪库区站', 'area': '益阳市', 'basin': '资水流域', 'val': '89.5 mm', 'limit': '70.0 mm', 'time': '18:20'},
+            {'stcd': '60401190', 'name': '桑植八大公山站', 'area': '张家界市', 'basin': '澧水流域', 'val': '74.0 mm', 'limit': '70.0 mm', 'time': '18:20'},
+          ],
+        },
+        {
+          'code': 'BASIN_ALARM',
+          'name': '流域报警',
+          'count': 2,
+          'level': 'orange',
+          'delta': '持平',
+          'thresholdDesc': '中小流域面雨量超临界致灾雨量',
+          'stations': <Map<String, dynamic>>[
+            {'stcd': '60104800', 'name': '汨罗江上游流域单元', 'area': '岳阳市', 'basin': '湘江流域', 'val': '面雨量 118.4 mm', 'limit': '85.0 mm', 'time': '18:20'},
+            {'stcd': '60105100', 'name': '浏阳河上游流域单元', 'area': '长沙市', 'basin': '湘江流域', 'val': '面雨量 92.6 mm', 'limit': '80.0 mm', 'time': '18:15'},
+          ],
+        },
+      ],
+    },
+    {
+      'groupId': 'GRP_WATER_RATE_LEVEL',
+      'groupName': '二、河道水情涨幅与四色等级报警',
+      'items': <Map<String, dynamic>>[
+        {
+          'code': 'WL_Q_RISE_1H',
+          'name': '水位/流量1小时涨幅报警',
+          'count': 3,
+          'level': 'red',
+          'delta': '+1',
+          'thresholdDesc': '1h水位涨幅 ≥ 0.30m 或流量增幅 ≥ 25%',
+          'stations': <Map<String, dynamic>>[
+            {'stcd': '60104800', 'name': '平江水文站', 'area': '岳阳市', 'basin': '湘江流域', 'val': '+0.38 m/1h (流量+31%)', 'limit': '+0.30 m/1h', 'time': '18:25'},
+            {'stcd': '60105100', 'name': '朗梨水文站', 'area': '长沙市', 'basin': '湘江流域', 'val': '+0.32 m/1h', 'limit': '+0.30 m/1h', 'time': '18:20'},
+            {'stcd': 'RES001', 'name': '黄金洞水库入库断面', 'area': '岳阳市', 'basin': '湘江流域', 'val': '入库流量 +215 m³/s/1h', 'limit': '+150 m³/s/1h', 'time': '18:25'},
+          ],
+        },
+        {
+          'code': 'WL_Q_RISE_2H',
+          'name': '水位/流量2小时涨幅报警',
+          'count': 2,
+          'level': 'orange',
+          'delta': '持平',
+          'thresholdDesc': '2h水位累计涨幅 ≥ 0.55m',
+          'stations': <Map<String, dynamic>>[
+            {'stcd': '60104800', 'name': '平江水文站', 'area': '岳阳市', 'basin': '湘江流域', 'val': '+0.74 m/2h', 'limit': '+0.55 m/2h', 'time': '18:25'},
+            {'stcd': '60105100', 'name': '朗梨水文站', 'area': '长沙市', 'basin': '湘江流域', 'val': '+0.58 m/2h', 'limit': '+0.55 m/2h', 'time': '18:20'},
+          ],
+        },
+        {
+          'code': 'WL_Q_RISE_3H',
+          'name': '水位/流量3小时涨幅报警',
+          'count': 2,
+          'level': 'orange',
+          'delta': '持平',
+          'thresholdDesc': '3h水位累计涨幅 ≥ 0.80m',
+          'stations': <Map<String, dynamic>>[
+            {'stcd': '60104800', 'name': '平江水文站', 'area': '岳阳市', 'basin': '湘江流域', 'val': '+1.08 m/3h', 'limit': '+0.80 m/3h', 'time': '18:25'},
+            {'stcd': '60105100', 'name': '朗梨水文站', 'area': '长沙市', 'basin': '湘江流域', 'val': '+0.83 m/3h', 'limit': '+0.80 m/3h', 'time': '18:20'},
+          ],
+        },
+        {
+          'code': 'OVER_THRESHOLD',
+          'name': '超阈值报警',
+          'count': 5,
+          'level': 'red',
+          'delta': '+2',
+          'thresholdDesc': '水雨情实测值突破站点设定警戒/汛限阈值',
+          'stations': <Map<String, dynamic>>[
+            {'stcd': '60104800', 'name': '平江水文站', 'area': '岳阳市', 'basin': '湘江流域', 'val': '71.86 m', 'limit': '警戒 70.50 m', 'time': '18:25'},
+            {'stcd': '60105100', 'name': '朗梨水文站', 'area': '长沙市', 'basin': '湘江流域', 'val': '36.42 m', 'limit': '警戒 36.00 m', 'time': '18:25'},
+            {'stcd': 'RES001', 'name': '黄金洞水库', 'area': '岳阳市', 'basin': '湘江流域', 'val': '162.85 m', 'limit': '汛限 162.00 m', 'time': '18:25'},
+            {'stcd': '60104820', 'name': '平江长寿雨量站', 'area': '岳阳市', 'basin': '湘江流域', 'val': '148.5 mm(6h)', 'limit': '100.0 mm', 'time': '18:25'},
+            {'stcd': '60105110', 'name': '浏阳大围山站', 'area': '长沙市', 'basin': '湘江流域', 'val': '112.0 mm(6h)', 'limit': '100.0 mm', 'time': '18:25'},
+          ],
+        },
+        {
+          'code': 'COLOR_RED',
+          'name': '红色报警',
+          'count': 2,
+          'level': 'red',
+          'delta': '+1',
+          'thresholdDesc': 'I级红色最高等级预警触发站次',
+          'stations': <Map<String, dynamic>>[
+            {'stcd': '60104800', 'name': '平江水文站', 'area': '岳阳市', 'basin': '湘江流域', 'val': '洪水红色预警 (71.86m)', 'limit': '红色标准', 'time': '17:40'},
+            {'stcd': '60104820', 'name': '平江长寿雨量站', 'area': '岳阳市', 'basin': '湘江流域', 'val': '暴雨红色预警 (148.5mm)', 'limit': '红色标准', 'time': '17:15'},
+          ],
+        },
+        {
+          'code': 'COLOR_ORANGE',
+          'name': '橙色报警',
+          'count': 2,
+          'level': 'orange',
+          'delta': '持平',
+          'thresholdDesc': 'II级橙色预警触发站次',
+          'stations': <Map<String, dynamic>>[
+            {'stcd': 'RES001', 'name': '黄金洞水库', 'area': '岳阳市', 'basin': '湘江流域', 'val': '超汛限橙色预警 (162.85m)', 'limit': '橙色标准', 'time': '16:50'},
+            {'stcd': '60105100', 'name': '朗梨水文站', 'area': '长沙市', 'basin': '湘江流域', 'val': '洪水橙色预报 (36.42m)', 'limit': '橙色标准', 'time': '16:30'},
+          ],
+        },
+        {
+          'code': 'COLOR_YELLOW',
+          'name': '黄色报警',
+          'count': 1,
+          'level': 'yellow',
+          'delta': '持平',
+          'thresholdDesc': 'III级黄色预警触发站次',
+          'stations': <Map<String, dynamic>>[
+            {'stcd': '60201940', 'name': '安化柘溪库区站', 'area': '益阳市', 'basin': '资水流域', 'val': '山洪风险黄色预警 (62.0mm)', 'limit': '黄色标准', 'time': '15:45'},
+          ],
+        },
+        {
+          'code': 'COLOR_BLUE',
+          'name': '蓝色报警',
+          'count': 1,
+          'level': 'blue',
+          'delta': '持平',
+          'thresholdDesc': 'IV级蓝色预警提醒站次',
+          'stations': <Map<String, dynamic>>[
+            {'stcd': '60302810', 'name': '溆浦北斗溪站', 'area': '怀化市', 'basin': '沅江流域', 'val': '通信延迟蓝色提醒 (12min)', 'limit': '蓝色标准', 'time': '15:10'},
+          ],
+        },
+      ],
+    },
+    {
+      'groupId': 'GRP_HYDROPOWER',
+      'groupName': '三、水电站运行报警',
+      'items': <Map<String, dynamic>>[
+        {
+          'code': 'PLANT_Q_RISE',
+          'name': '电站流量涨幅',
+          'count': 2,
+          'level': 'orange',
+          'delta': '+1',
+          'thresholdDesc': '电站下泄/发电流量1h增幅超 200 m³/s',
+          'stations': <Map<String, dynamic>>[
+            {'stcd': 'RES001', 'name': '黄金洞水库电站', 'area': '岳阳市', 'basin': '湘江流域', 'val': '下泄流量 +240 m³/s/h', 'limit': '+200 m³/s/h', 'time': '18:10'},
+            {'stcd': 'RES003', 'name': '柘溪水力发电厂', 'area': '益阳市', 'basin': '资水流域', 'val': '出库流量 +310 m³/s/h', 'limit': '+280 m³/s/h', 'time': '18:00'},
+          ],
+        },
+        {
+          'code': 'PLANT_Q_DROP',
+          'name': '电站流量降幅',
+          'count': 1,
+          'level': 'yellow',
+          'delta': '持平',
+          'thresholdDesc': '机组甩负荷或关机导致下泄骤降超 25%',
+          'stations': <Map<String, dynamic>>[
+            {'stcd': 'RES004', 'name': '五强溪水电厂', 'area': '怀化市', 'basin': '沅江流域', 'val': '下泄骤降 -480 m³/s (-26%)', 'limit': '-25%', 'time': '16:40'},
+          ],
+        },
+        {
+          'code': 'PLANT_WL_OVER',
+          'name': '电站水位超限',
+          'count': 1,
+          'level': 'red',
+          'delta': '持平',
+          'thresholdDesc': '电站前池/坝上水位超防洪限制水位',
+          'stations': <Map<String, dynamic>>[
+            {'stcd': 'RES001', 'name': '黄金洞水库电站', 'area': '岳阳市', 'basin': '湘江流域', 'val': '坝上水位 162.85 m', 'limit': '汛限 162.00 m', 'time': '18:25'},
+          ],
+        },
+        {
+          'code': 'PLANT_Q_OVER',
+          'name': '电站流量超限报警',
+          'count': 1,
+          'level': 'orange',
+          'delta': '+1',
+          'thresholdDesc': '电站总下泄流量超下游河道安全泄量指标',
+          'stations': <Map<String, dynamic>>[
+            {'stcd': 'RES003', 'name': '柘溪水力发电厂', 'area': '益阳市', 'basin': '资水流域', 'val': '总下泄 2150 m³/s', 'limit': '控制泄量 2000 m³/s', 'time': '18:20'},
+          ],
+        },
+      ],
+    },
+    {
+      'groupId': 'GRP_LOW_WATER',
+      'groupName': '四、枯水与旱情预警',
+      'items': <Map<String, dynamic>>[
+        {
+          'code': 'DROUGHT_SLIGHT',
+          'name': '枯水偏枯',
+          'count': 1,
+          'level': 'blue',
+          'delta': '持平',
+          'thresholdDesc': '河道水位低于多年同期均值 15%~25%',
+          'stations': <Map<String, dynamic>>[
+            {'stcd': '60101090', 'name': '永州零陵双牌站', 'area': '永州市', 'basin': '湘江流域', 'val': '水位偏低 18.2%', 'limit': '偏枯线 15%', 'time': '08:00'},
+          ],
+        },
+        {
+          'code': 'DROUGHT_YELLOW',
+          'name': '枯水黄色预警',
+          'count': 0,
+          'level': 'zero',
+          'delta': '0',
+          'thresholdDesc': '河道流量低于最小生态下泄流量黄色指标',
+          'stations': <Map<String, dynamic>>[],
+        },
+        {
+          'code': 'DROUGHT_ORANGE',
+          'name': '枯水橙色预警',
+          'count': 0,
+          'level': 'zero',
+          'delta': '0',
+          'thresholdDesc': '严重枯水影响城乡供水保障橙色指标',
+          'stations': <Map<String, dynamic>>[],
+        },
+        {
+          'code': 'DROUGHT_RED',
+          'name': '枯水红色预警',
+          'count': 0,
+          'level': 'zero',
+          'delta': '0',
+          'thresholdDesc': '特大枯水红色应急供水指标',
+          'stations': <Map<String, dynamic>>[],
+        },
+      ],
+    },
+    {
+      'groupId': 'GRP_REPORT_QUALITY',
+      'groupName': '五、报汛传输与数据质量报警',
+      'items': <Map<String, dynamic>>[
+        {
+          'code': 'MISS_4SEG',
+          'name': '四段制缺报',
+          'count': 2,
+          'level': 'yellow',
+          'delta': '+1',
+          'thresholdDesc': '08/14/20/02时四段制常规报汛逾期未到',
+          'stations': <Map<String, dynamic>>[
+            {'stcd': '60302810', 'name': '溆浦北斗溪站', 'area': '怀化市', 'basin': '沅江流域', 'val': '18:00 段次逾期 25min', 'limit': '逾期 ≤ 15min', 'time': '18:25'},
+            {'stcd': '60401190', 'name': '桑植八大公山站', 'area': '张家界市', 'basin': '澧水流域', 'val': '18:00 段次缺报', 'limit': '按时报汛', 'time': '18:20'},
+          ],
+        },
+        {
+          'code': 'MISS_CONT',
+          'name': '连续缺报',
+          'count': 1,
+          'level': 'orange',
+          'delta': '持平',
+          'thresholdDesc': '连续 3 个监测时段未收到遥测报文',
+          'stations': <Map<String, dynamic>>[
+            {'stcd': '60401190', 'name': '桑植八大公山站', 'area': '张家界市', 'basin': '澧水流域', 'val': '连续缺报 4 帧 (2小时)', 'limit': '连续 ≤ 2 帧', 'time': '18:20'},
+          ],
+        },
+        {
+          'code': 'MISS_PINGAN',
+          'name': '缺平安报',
+          'count': 1,
+          'level': 'blue',
+          'delta': '持平',
+          'thresholdDesc': '每日定时自检心跳（平安报）缺失',
+          'stations': <Map<String, dynamic>>[
+            {'stcd': '60101090', 'name': '永州零陵双牌站', 'area': '永州市', 'basin': '湘江流域', 'val': '今日 12:00 心跳包缺失', 'limit': '每日2次心跳', 'time': '12:30'},
+          ],
+        },
+        {
+          'code': 'DATA_JUMP',
+          'name': '跳变报警',
+          'count': 1,
+          'level': 'orange',
+          'delta': '+1',
+          'thresholdDesc': '相邻5分钟水位突变 ≥ 0.40m 疑似气泡/漂浮物干扰',
+          'stations': <Map<String, dynamic>>[
+            {'stcd': '60103200', 'name': '长沙水文站(副井)', 'area': '长沙市', 'basin': '湘江流域', 'val': '瞬时跳变 +0.52m 后回落', 'limit': '单步 ≤ 0.40m', 'time': '17:55'},
+          ],
+        },
+        {
+          'code': 'RAIN_ABNORMAL',
+          'name': '雨量异常报警',
+          'count': 1,
+          'level': 'yellow',
+          'delta': '持平',
+          'thresholdDesc': '翻斗雨量计单分钟脉冲异常或与邻站偏差超 80%',
+          'stations': <Map<String, dynamic>>[
+            {'stcd': '60203150', 'name': '新化洋溪雨量站', 'area': '娄底市', 'basin': '资水流域', 'val': '1分钟脉冲 8.5mm (疑似树叶堵塞突发倾倒)', 'limit': '单分钟 ≤ 4.0mm', 'time': '17:30'},
+          ],
+        },
+        {
+          'code': 'HYD_FLOW_CALC',
+          'name': '水工推流报警',
+          'count': 1,
+          'level': 'yellow',
+          'delta': '持平',
+          'thresholdDesc': '闸门泄流公式推算流量与下游实测断面偏差超 15%',
+          'stations': <Map<String, dynamic>>[
+            {'stcd': 'GT001', 'name': '湘江长沙综合枢纽泄水闸', 'area': '长沙市', 'basin': '湘江流域', 'val': '推流 14500 vs 断面 12100 m³/s (偏差16.5%)', 'limit': '偏差 ≤ 15%', 'time': '18:15'},
+          ],
+        },
+      ],
+    },
+    {
+      'groupId': 'GRP_DEVICE_GATE',
+      'groupName': '六、遥测终端与闸门工情报警',
+      'items': <Map<String, dynamic>>[
+        {
+          'code': 'LOW_VOLTAGE',
+          'name': '低电压',
+          'count': 2,
+          'level': 'yellow',
+          'delta': '+1',
+          'thresholdDesc': 'RTU 蓄电池直流供电电压低于 11.5V',
+          'stations': <Map<String, dynamic>>[
+            {'stcd': '60401190', 'name': '桑植八大公山站', 'area': '张家界市', 'basin': '澧水流域', 'val': '蓄电池电压 10.8V (阴雨光伏充电不足)', 'limit': '≥ 11.5V', 'time': '18:10'},
+            {'stcd': '60302810', 'name': '溆浦北斗溪站', 'area': '怀化市', 'basin': '沅江流域', 'val': '蓄电池电压 11.2V', 'limit': '≥ 11.5V', 'time': '18:05'},
+          ],
+        },
+        {
+          'code': 'OVER_VOLTAGE',
+          'name': '电压超阈值',
+          'count': 0,
+          'level': 'zero',
+          'delta': '0',
+          'thresholdDesc': '太阳能控制器输出直流电压高于 15.2V',
+          'stations': <Map<String, dynamic>>[],
+        },
+        {
+          'code': 'OVER_CURRENT',
+          'name': '电流越阈值',
+          'count': 1,
+          'level': 'orange',
+          'delta': '+1',
+          'thresholdDesc': '闸门启闭机或遥测负载电流超额定保护值',
+          'stations': <Map<String, dynamic>>[
+            {'stcd': 'GT002', 'name': '汨罗江新市拦河闸(#4孔)', 'area': '岳阳市', 'basin': '湘江流域', 'val': '启闭电机电流 44.2A', 'limit': '额定上限 40.0A', 'time': '17:50'},
+          ],
+        },
+        {
+          'code': 'OPENING_OVER',
+          'name': '开度超阈值',
+          'count': 1,
+          'level': 'red',
+          'delta': '持平',
+          'thresholdDesc': '闸门实际开度超出调度指令允许最大开度上限',
+          'stations': <Map<String, dynamic>>[
+            {'stcd': 'GT001', 'name': '湘江长沙综合枢纽(#12泄水闸)', 'area': '长沙市', 'basin': '湘江流域', 'val': '实测开度 6.50 m', 'limit': '调度上限 6.00 m', 'time': '18:20'},
+          ],
+        },
+      ],
+    },
+  ];
+
   static const minLon = 109.2, maxLon = 114.6, minLat = 25.5, maxLat = 30.2;
   static const riverLines = <String, List<List<double>>>{
     '湘江': [[111.65, 26.18], [112.6, 26.9], [112.88, 27.18], [112.96, 28.21], [113.1, 29.3]],
@@ -416,6 +799,41 @@ class DataCenter {
   List<Map<String, dynamic>> videoFor(String region) {
     if (region == 'ALL') return videos;
     return videos.where((v) => (v['area'] as String).contains(region)).toList();
+  }
+
+  List<Map<String, dynamic>> alarmGroupsFor(String region) {
+    return alarmCatalog.map((grp) {
+      final items = (grp['items'] as List).cast<Map<String, dynamic>>();
+      return {
+        'groupId': grp['groupId'],
+        'groupName': grp['groupName'],
+        'items': items.map((it) {
+          final sts = (it['stations'] as List).cast<Map<String, dynamic>>();
+          final filtered = region == 'ALL'
+              ? sts
+              : sts
+                  .where((s) => (s['area'] as String).contains(region) || (s['basin'] as String).contains(region))
+                  .toList();
+          final count = region == 'ALL' ? it['count'] as int : filtered.length;
+          return <String, dynamic>{
+            ...it,
+            'count': count,
+            'level': count == 0 ? 'zero' : it['level'],
+            'stations': filtered,
+          };
+        }).toList(),
+      };
+    }).toList();
+  }
+
+  Map<String, dynamic>? alarmItemFor(String? code, String region) {
+    if (code == null) return null;
+    for (final grp in alarmGroupsFor(region)) {
+      for (final it in (grp['items'] as List).cast<Map<String, dynamic>>()) {
+        if (it['code'] == code) return it;
+      }
+    }
+    return null;
   }
 
   Map<String, dynamic>? stationDetail(String code) {

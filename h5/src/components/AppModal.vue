@@ -1,6 +1,6 @@
 <script setup>
 import { ref, watch, computed } from 'vue'
-import { appState, closeModal, selectGlobalRegion, showToast, dataVersion } from '../stores/appState'
+import { appState, closeModal, selectGlobalRegion, showToast, dataVersion, focusStationOnMap, openStationDetail } from '../stores/appState'
 import { apiConfig } from '../services/waterApi'
 
 const regionOptions = [
@@ -23,6 +23,14 @@ const titles = {
 }
 
 const isOpen = computed(() => !!appState.modal.type)
+
+const modalTitle = computed(() => {
+  if (appState.modal.type === 'alarm') {
+    const it = appState.modal.item
+    return it ? `${it.name}（当前 ${it.count} 处）` : '报警指标详情'
+  }
+  return titles[appState.modal.type] || ''
+})
 
 const apiBaseUrl = ref('')
 const apiUseMock = ref(true)
@@ -48,12 +56,41 @@ function saveApiConfig() {
     <div v-if="isOpen" class="modal-backdrop" @click.self="closeModal()">
       <div class="modal-card">
         <div class="modal-head">
-          <span>{{ titles[appState.modal.type] }}</span>
+          <span>{{ modalTitle }}</span>
           <button class="btn btn-outline btn-sm" @click="closeModal()">关闭</button>
         </div>
         <div class="modal-body">
+          <!-- 报警指标详情 -->
+          <div v-if="appState.modal.type === 'alarm'">
+            <div style="background:var(--blue-bg);padding:8px 10px;border-radius:8px;font-size:11.5px;margin-bottom:10px;color:var(--text-main)">
+              <b>判定阈值规则：</b>{{ appState.modal.item?.thresholdDesc }}
+            </div>
+            <template v-if="appState.modal.item?.stations?.length">
+              <div
+                v-for="st in appState.modal.item.stations"
+                :key="st.stcd + st.time"
+                class="card"
+                style="margin:0 0 8px;padding:10px;background:var(--bg-sub)"
+              >
+                <div class="row-between" style="margin-bottom:4px">
+                  <strong>{{ st.name }}</strong>
+                  <span style="font-size:11px;color:var(--text-muted)">{{ st.time }}</span>
+                </div>
+                <div style="font-size:11.5px;color:var(--text-sub);margin-bottom:6px">
+                  <div>所属区域：{{ st.area }} · {{ st.basin }}（站码：{{ st.stcd }}）</div>
+                  <div style="margin-top:2px">实测/状态：<b style="color:var(--red-warn)">{{ st.val }}</b> ｜ 阈值：{{ st.limit }}</div>
+                </div>
+                <div style="display:flex;gap:6px">
+                  <button class="btn btn-primary btn-sm" style="flex:1" @click="closeModal(); focusStationOnMap(st.stcd)">地图定位</button>
+                  <button class="btn btn-outline btn-sm" style="flex:1" @click="closeModal(); openStationDetail(st.stcd)">测站档案</button>
+                </div>
+              </div>
+            </template>
+            <div v-else style="text-align:center;color:var(--normal);padding:18px;font-weight:600">✓ 当前监测范围内所有测站该项指标均正常，暂无触发记录</div>
+          </div>
+
           <!-- 区域选择 -->
-          <div v-if="appState.modal.type === 'region'" style="display:flex;flex-direction:column;gap:8px">
+          <div v-else-if="appState.modal.type === 'region'" style="display:flex;flex-direction:column;gap:8px">
             <div
               v-for="o in regionOptions"
               :key="o.val"

@@ -93,7 +93,7 @@ function onAutoRefresh(e) {
       </div>
       <div class="list-item row-between" @click="openModal('about')">
         <span>关于系统与业务规范参考声明</span>
-        <span style="color:var(--text-sub)">v2.4.0 ▸</span>
+        <span style="color:var(--text-sub)">v2.4.1 ▸</span>
       </div>
     </div>
   </section>

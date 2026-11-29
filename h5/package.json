@@ -1,7 +1,7 @@
 {
   "name": "syq-app",
   "private": true,
-  "version": "2.4.0",
+  "version": "2.4.1",
   "type": "module",
   "description": "智慧水利 · 防汛水雨情综合监测 App 前端",
   "scripts": {

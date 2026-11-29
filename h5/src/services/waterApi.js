@@ -74,6 +74,27 @@ export const waterApiService = {
     })
   },
 
+  getAlarmCategoryStats(regionFilter = 'ALL') {
+    return request(`/alarms/category-stats?region=${regionFilter}`, () =>
+      mockData.alarmStatusCatalog.map(grp => ({
+        groupId: grp.groupId,
+        groupName: grp.groupName,
+        items: grp.items.map(it => {
+          const filteredStations = regionFilter === 'ALL'
+            ? it.stations
+            : it.stations.filter(s => s.area.includes(regionFilter) || s.basin.includes(regionFilter))
+          const count = regionFilter === 'ALL' ? it.count : filteredStations.length
+          return {
+            ...it,
+            count,
+            level: count === 0 ? 'zero' : it.level,
+            stations: filteredStations
+          }
+        })
+      }))
+    )
+  },
+
   getVideoList(regionFilter = 'ALL') {
     return request(`/videos?region=${regionFilter}`, () => {
       const list = clone(mockData.videos)

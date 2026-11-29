@@ -45,6 +45,8 @@ class _AppModalOverlayState extends State<AppModalOverlay> {
     final app = AppState.i;
     final c = app.c;
     final type = app.modalType;
+    final alarm = type == 'alarm' ? app.alarmItem : null;
+    final title = alarm != null ? '${alarm['name']}（当前 ${alarm['count']} 处）' : (_titles[type] ?? '');
 
     if (type == 'api' && !_apiSynced) {
       _apiSynced = true;
@@ -78,7 +80,7 @@ class _AppModalOverlayState extends State<AppModalOverlay> {
                     child: Row(
                       children: [
                         Expanded(
-                          child: Text(_titles[type] ?? '',
+                          child: Text(title,
                               style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: c.textMain)),
                         ),
                         GestureDetector(
@@ -112,6 +114,88 @@ class _AppModalOverlayState extends State<AppModalOverlay> {
   }
 
   Widget _body(AppState app, Pal c, String type) {
+    if (type == 'alarm') {
+      final it = app.alarmItem;
+      if (it == null) return const EmptyHint('未找到该报警指标');
+      final stations = (it['stations'] as List).cast<Map<String, dynamic>>();
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            decoration: BoxDecoration(color: c.blueBg, borderRadius: BorderRadius.circular(8)),
+            child: Text.rich(TextSpan(
+              style: TextStyle(fontSize: 11.5, color: c.textMain, height: 1.6),
+              children: [
+                const TextSpan(text: '判定阈值规则：', style: TextStyle(fontWeight: FontWeight.w700)),
+                TextSpan(text: it['thresholdDesc'] as String),
+              ],
+            )),
+          ),
+          const SizedBox(height: 10),
+          if (stations.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 18),
+              child: Text('✓ 当前监测范围内所有测站该项指标均正常，暂无触发记录',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: c.normal)),
+            )
+          else
+            for (final st in stations)
+              Container(
+                margin: const EdgeInsets.only(bottom: 8),
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: c.sub,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: c.border),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(child: Text(st['name'] as String, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: c.textMain))),
+                        Text(st['time'] as String, style: TextStyle(fontSize: 10.5, color: c.muted)),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text('所属区域：${st['area']} · ${st['basin']}（站码：${st['stcd']}）',
+                        style: TextStyle(fontSize: 11.5, color: c.textSub, height: 1.6)),
+                    const SizedBox(height: 2),
+                    Text.rich(TextSpan(
+                      style: TextStyle(fontSize: 11.5, color: c.textSub, height: 1.6),
+                      children: [
+                        const TextSpan(text: '实测/状态：'),
+                        TextSpan(text: st['val'] as String, style: TextStyle(fontWeight: FontWeight.w700, color: c.redWarn)),
+                        TextSpan(text: ' ｜ 阈值：${st['limit']}'),
+                      ],
+                    )),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: PrimaryBtn('地图定位', height: 28, onTap: () {
+                            app.closeModal();
+                            app.focusStationOnMap(st['stcd'] as String);
+                          }),
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: PrimaryBtn('测站档案', height: 28, outline: true, onTap: () {
+                            app.closeModal();
+                            app.openStation(st['stcd'] as String);
+                          }),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+        ],
+      );
+    }
+
     if (type == 'region') {
       return Column(
         children: [
