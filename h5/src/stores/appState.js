@@ -7,6 +7,12 @@ export const lastUpdateTime = ref('刚刚')
 export const appState = reactive({
   currentTab: 'home',
   wideMode: false,
+  alarmBoard: false,
+  alarmNotifications: [
+    { id: 'N001', title: '汨罗江平江站超警 1.36m', content: '短信已通知：带班领导、主班、副班', time: '17:40', status: '已发送' },
+    { id: 'N002', title: '黄金洞水库超汛限 0.85m', content: '短信已通知：主班、水库值守组', time: '16:50', status: '已发送' },
+    { id: 'N003', title: '溆浦北斗溪站切北斗备份', content: '短信已通知：运维值班组', time: '15:10', status: '已发送' }
+  ],
   isDark: false,
   regionFilter: 'ALL',
   regionLabel: '全省 · 湘资沅澧四水流域',
@@ -177,6 +183,27 @@ export function refreshAllData() {
 
 export function toggleWideMode() {
   appState.wideMode = !appState.wideMode
+}
+
+export function toggleAlarmBoard() {
+  appState.alarmBoard = !appState.alarmBoard
+}
+
+export function handleAlarmNotification(id) {
+  const item = appState.alarmNotifications.find(n => n.id === id)
+  if (item && item.status === '待处理') item.status = '已处理'
+}
+
+export function sendAlarmNotification({ title, content }) {
+  const d = new Date()
+  appState.alarmNotifications.unshift({
+    id: `N-${d.getTime()}`,
+    title: title || '值班通知',
+    content: content || '',
+    time: `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`,
+    status: '已发送'
+  })
+  showToast('通知已发送并记入记录')
 }
 
 export async function copyText(text) {

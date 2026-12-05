@@ -15,6 +15,7 @@ import 'subpages/plan_subpage.dart';
 import 'widgets/app_modal.dart';
 import 'widgets/bottom_nav.dart';
 import 'widgets/header.dart';
+import 'widgets/alarm_board.dart';
 import 'widgets/subpage_shell.dart';
 
 void main() {
@@ -93,6 +94,7 @@ class AppShell extends StatelessWidget {
             if (app.showVideo) Positioned.fill(child: SubpageTransition(child: VideoSubpage())),
             if (app.showPlan) Positioned.fill(child: SubpageTransition(child: PlanSubpage())),
             if (app.showModal) AppModalOverlay(),
+            if (app.alarmBoard) Positioned.fill(child: AlarmBoard()),
             _ToastHost(),
           ],
         ),

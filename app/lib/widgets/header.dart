@@ -15,7 +15,6 @@ class _AppHeaderState extends State<AppHeader> with SingleTickerProviderStateMix
   late final AnimationController _fx;
   Timer? _clockTimer;
   String _clock = '--:--:--';
-  double _turns = 0;
 
   @override
   void initState() {
@@ -92,18 +91,7 @@ class _AppHeaderState extends State<AppHeader> with SingleTickerProviderStateMix
                         Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            AnimatedRotation(
-                              turns: _turns,
-                              duration: const Duration(milliseconds: 850),
-                              curve: Curves.easeInOutCubic,
-                              child: IconSquareBtn(
-                                icon: Icons.refresh_rounded,
-                                onTap: () {
-                                  app.refreshAll();
-                                  setState(() => _turns += 1);
-                                },
-                              ),
-                            ),
+                            IconSquareBtn(icon: Icons.fullscreen_rounded, onTap: app.toggleAlarmBoard),
                             const SizedBox(width: 7),
                             AnimatedBuilder(
                               animation: _fx,

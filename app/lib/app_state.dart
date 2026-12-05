@@ -24,6 +24,12 @@ class AppState extends ChangeNotifier {
   Timer? _refreshTimer;
 
   // overlays
+  bool alarmBoard = false;
+  final List<Map<String, dynamic>> alarmNotifications = [
+    {'id': 'N001', 'title': '汨罗江平江站超警 1.36m', 'content': '短信已通知：带班领导、主班、副班', 'time': '17:40', 'status': '已发送'},
+    {'id': 'N002', 'title': '黄金洞水库超汛限 0.85m', 'content': '短信已通知：主班、水库值守组', 'time': '16:50', 'status': '已发送'},
+    {'id': 'N003', 'title': '溆浦北斗溪站切北斗备份', 'content': '短信已通知：运维值班组', 'time': '15:10', 'status': '已发送'},
+  ];
   bool showMonitor = false;
   String monitorType = 'rain';
   String monitorSearch = '';
@@ -108,6 +114,34 @@ class AppState extends ChangeNotifier {
   void switchTab(int index) {
     tab = index;
     mapFullscreen = false;
+    notifyListeners();
+  }
+
+  void toggleAlarmBoard() {
+    alarmBoard = !alarmBoard;
+    notifyListeners();
+  }
+
+  void handleAlarmNotification(String id) {
+    for (final n in alarmNotifications) {
+      if (n['id'] == id && n['status'] == '待处理') {
+        n['status'] = '已处理';
+        break;
+      }
+    }
+    notifyListeners();
+  }
+
+  void sendAlarmNotification({required String title, required String content}) {
+    final now = DateTime.now();
+    alarmNotifications.insert(0, {
+      'id': 'N-${now.microsecondsSinceEpoch}',
+      'title': title.isEmpty ? '值班通知' : title,
+      'content': content,
+      'time': '${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}',
+      'status': '已发送',
+    });
+    toast('通知已发送并记入记录');
     notifyListeners();
   }
 

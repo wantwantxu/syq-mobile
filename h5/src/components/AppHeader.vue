@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue'
-import { appState, refreshAllData, openModal, switchTab, toggleWideMode } from '../stores/appState'
+import { appState, openModal, switchTab, toggleAlarmBoard } from '../stores/appState'
 
 const clock = ref('--:--:--')
 let clockTimer = null
@@ -60,11 +60,8 @@ function openNotification() {
         <span class="live-tag"><i class="live-dot"></i>实时</span>
       </div>
       <div class="header-actions">
-        <button class="icon-btn desktop-only-btn" title="切换宽屏/手机视图" @click="toggleWideMode()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg>
-        </button>
-        <button class="icon-btn" :class="{ spinning: appState.isRefreshing }" title="刷新监测数据" @click="refreshAllData()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10" /><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" /></svg>
+        <button class="icon-btn" title="报警数量全屏看板" @click="toggleAlarmBoard()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" /></svg>
         </button>
         <button class="icon-btn bell-btn" title="值班消息通知" @click="openNotification()">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" /></svg>

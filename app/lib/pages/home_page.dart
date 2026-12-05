@@ -53,7 +53,13 @@ class HomePage extends StatelessWidget {
       ('防汛预案', Icons.description_outlined, [const Color(0xFFD97706), const Color(0xFFB45309)], () => app.openPlan()),
     ];
 
-    return ListView(
+    return RefreshIndicator(
+      onRefresh: () async {
+        app.refreshAll();
+        await Future<void>.delayed(const Duration(milliseconds: 450));
+      },
+      color: c.primaryLight,
+      child: ListView(
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
       children: [
         AnimatedIn(
@@ -253,6 +259,7 @@ class HomePage extends StatelessWidget {
           ),
         ),
       ],
+      ),
     );
   }
 
