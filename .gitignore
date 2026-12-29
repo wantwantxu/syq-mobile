@@ -4,3 +4,11 @@ dist/
 .DS_Store
 .idea/
 .vscode/
+
+# Local agent / workspace data
+.workbuddy/
+.workbuddy-ai/
+
+# Local build outputs and deliverables
+app/android/build/
+output/
