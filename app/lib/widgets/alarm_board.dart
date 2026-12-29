@@ -666,7 +666,7 @@ class _RadarPainter extends CustomPainter {
     final sweepPaint = Paint()
       ..style = PaintingStyle.fill
       ..shader = SweepGradient(
-        center: center,
+        center: Alignment.center,
         startAngle: angle - 0.95,
         endAngle: angle,
         colors: [
