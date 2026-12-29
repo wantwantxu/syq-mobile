@@ -10,6 +10,7 @@ const props = defineProps({
   slices: { type: Array, default: null },
   color: { type: String, default: '' },
   warnLine: { type: Number, default: null },
+  warnLabel: { type: String, default: '' },
   compareSeries: { type: Array, default: null },
   unit: { type: String, default: '' },
   height: { type: String, default: '' },
@@ -29,6 +30,7 @@ function render() {
     cleanup = drawLineChart(el, props.series, {
       color: props.color || undefined,
       warnLine: props.warnLine,
+      warnLabel: props.warnLabel,
       compareSeries: props.compareSeries,
       unit: props.unit,
       onPointSelect: props.onPointSelect
@@ -57,7 +59,7 @@ onBeforeUnmount(() => {
 })
 
 watch(
-  () => [props.series, props.items, props.slices, props.color, props.warnLine, props.compareSeries, appState.isDark],
+  () => [props.series, props.items, props.slices, props.color, props.warnLine, props.warnLabel, props.compareSeries, appState.isDark],
   () => nextTick(render),
   { deep: true }
 )

@@ -52,7 +52,7 @@ export function drawLineChart(canvas, series, opts = {}, isDark = false) {
     ctx.setLineDash([4, 3])
     ctx.beginPath(); ctx.moveTo(pad.left, wy); ctx.lineTo(w - pad.right, wy); ctx.stroke()
     ctx.fillStyle = '#DC2626'
-    ctx.fillText(`警戒 ${opts.warnLine}`, pad.left + 4, wy - 3)
+    ctx.fillText(`${opts.warnLabel || '警戒'} ${opts.warnLine}`, pad.left + 4, wy - 3)
     ctx.restore()
   }
 

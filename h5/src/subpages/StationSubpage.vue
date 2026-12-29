@@ -6,12 +6,16 @@ import {
 } from '../stores/appState'
 import { waterApiService } from '../services/waterApi'
 import ChartCanvas from '../components/ChartCanvas.vue'
+import ReservoirMatrixPanel from '../components/ReservoirMatrixPanel.vue'
+import ThreeDamsPanel from '../components/ThreeDamsPanel.vue'
+import { getReservoirMatrix, getThreeDams } from '../data/reservoirMatrix'
 
 const detail = ref(null)
 const series = ref([])
 const warnVal = ref(null)
 const unit = ref('mm')
 const kind = ref('rain')
+const detailTab = ref('overview')
 
 const code = computed(() => appState.stationCode)
 const isFav = computed(() => !!code.value && appState.favorites.includes(code.value))
@@ -20,6 +24,13 @@ const title = computed(() => {
   if (!d) return '站点监测详情'
   return kind.value === 'reservoir' ? d.reservoirName : d.stationName
 })
+
+const matrixScore = computed(() =>
+  detail.value?.kind === 'reservoir' ? getReservoirMatrix(detail.value.data).summary.score : null
+)
+const damsBrief = computed(() =>
+  detail.value?.kind === 'reservoir' ? getThreeDams(detail.value.data) : null
+)
 
 async function load() {
   if (!code.value) return
@@ -36,6 +47,7 @@ async function load() {
   warnVal.value = hist.warnVal
 }
 
+watch(code, () => { detailTab.value = 'overview' })
 watch([code, dataVersion], load, { immediate: true })
 
 function goMap() {
@@ -120,21 +132,91 @@ function goHistory() {
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-header"><div class="card-title">近 24 小时监测过程线</div></div>
-          <ChartCanvas kind="line" :series="series" color="#1677FF" :warn-line="warnVal" :unit="unit" />
+        <!-- 水库专属：现代化管理矩阵 / 三个大坝 -->
+        <div v-if="kind === 'reservoir'" class="seg-tabs" style="margin-bottom:10px">
+          <div class="seg-tab" :class="{ active: detailTab === 'overview' }" @click="detailTab = 'overview'">监测概览</div>
+          <div class="seg-tab" :class="{ active: detailTab === 'matrix' }" @click="detailTab = 'matrix'">管理矩阵</div>
+          <div class="seg-tab" :class="{ active: detailTab === 'dams' }" @click="detailTab = 'dams'">三个大坝</div>
         </div>
 
-        <div class="card">
-          <div class="card-header"><div class="card-title">联动业务操作</div></div>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
-            <button class="btn btn-primary btn-sm" @click="goMap">GIS地图定位</button>
-            <button class="btn btn-outline btn-sm" @click="openVideo()">查看视频监控</button>
-            <button class="btn btn-outline btn-sm" @click="goHistory">多日历史查询</button>
+        <template v-if="kind !== 'reservoir' || detailTab === 'overview'">
+          <div v-if="kind === 'reservoir' && damsBrief" class="card">
+            <div class="card-header">
+              <div class="card-title">"三个大坝"建设概况</div>
+              <span class="card-more" @click="detailTab = 'matrix'">管理矩阵 ▸</span>
+            </div>
+            <div class="res-entry-grid">
+              <div class="res-entry" @click="detailTab = 'matrix'">
+                <div class="res-entry-val" style="color:var(--primary-light)">{{ matrixScore }}<small>分</small></div>
+                <div class="res-entry-lbl">矩阵建设指数</div>
+              </div>
+              <div class="res-entry" @click="detailTab = 'dams'">
+                <div class="res-entry-val" style="color:#DC2626">{{ damsBrief.safety.progress }}<small>%</small></div>
+                <div class="res-entry-lbl">安全大坝</div>
+              </div>
+              <div class="res-entry" @click="detailTab = 'dams'">
+                <div class="res-entry-val" style="color:#10B981">{{ damsBrief.eco.progress }}<small>%</small></div>
+                <div class="res-entry-lbl">生态大坝</div>
+              </div>
+              <div class="res-entry" @click="detailTab = 'dams'">
+                <div class="res-entry-val" style="color:#2563EB">{{ damsBrief.smart.progress }}<small>%</small></div>
+                <div class="res-entry-lbl">智能大坝</div>
+              </div>
+            </div>
+            <div class="res-entry-note">依据水利部《关于推进安全大坝、生态大坝、智能大坝建设的指导意见》，以现代化水库运行管理矩阵为抓手统筹推进</div>
           </div>
-        </div>
+
+          <div class="card">
+            <div class="card-header"><div class="card-title">近 24 小时监测过程线</div></div>
+            <ChartCanvas kind="line" :series="series" color="#1677FF" :warn-line="warnVal" :unit="unit" />
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div class="card-title">联动业务操作</div></div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+              <button class="btn btn-primary btn-sm" @click="goMap">GIS地图定位</button>
+              <button class="btn btn-outline btn-sm" @click="openVideo()">查看视频监控</button>
+              <button class="btn btn-outline btn-sm" @click="goHistory">多日历史查询</button>
+            </div>
+          </div>
+        </template>
+
+        <ReservoirMatrixPanel v-else-if="detailTab === 'matrix'" :reservoir="detail.data" />
+        <ThreeDamsPanel v-else-if="detailTab === 'dams'" :reservoir="detail.data" />
       </template>
       <div v-else style="text-align:center;color:var(--text-muted);padding:30px">站点信息加载中...</div>
     </div>
   </div>
 </template>
+
+<style scoped>
+.res-entry-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+.res-entry {
+  background: var(--bg-sub);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 4px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.15s;
+}
+.res-entry:active { transform: scale(0.96); }
+.res-entry-val {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.res-entry-val small { font-size: 9.5px; font-weight: 500; margin-left: 1px; }
+.res-entry-lbl { font-size: 10.5px; color: var(--text-sub); margin-top: 3px; }
+.res-entry-note {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-top: 8px;
+}
+</style>
